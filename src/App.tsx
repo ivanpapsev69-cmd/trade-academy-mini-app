@@ -145,7 +145,6 @@ export default function App() {
 
   return (
     <main className="app-shell">
-
       <header className="topbar">
         <div className="brand-mark">
           <ChartNoAxesCombined size={23} />
@@ -481,7 +480,6 @@ export default function App() {
           onClick={() => setTab("profile")}
         />
       </nav>
-
     </main>
   );
 }
