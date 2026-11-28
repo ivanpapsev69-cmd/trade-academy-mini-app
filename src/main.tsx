@@ -10,6 +10,7 @@ tg?.setHeaderColor("#0b1220");
 tg?.setBackgroundColor("#0b1220");
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><App /></React.StrictMode>
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
 );
-// TRADE ACADEMY entry point
