@@ -382,6 +382,8 @@ export default function App() {
             {lessons[activeLesson].subtitle}
           </p>
 
+          <LessonVisual lessonIndex={activeLesson} />
+
           <div className="lesson-content">
             {lessons[activeLesson].body.map((p, i) => (
               <p key={i}>{p}</p>
@@ -582,6 +584,89 @@ export default function App() {
         />
       </nav>
     </main>
+  );
+}
+
+function LessonVisual({ lessonIndex }: { lessonIndex: number }) {
+  const candles = [
+    { x: 24, y: 95, h: 30, up: true },
+    { x: 48, y: 78, h: 34, up: true },
+    { x: 72, y: 87, h: 28, up: false },
+    { x: 96, y: 61, h: 38, up: true },
+    { x: 120, y: 53, h: 32, up: true },
+    { x: 144, y: 69, h: 36, up: false },
+    { x: 168, y: 43, h: 42, up: true },
+    { x: 192, y: 34, h: 34, up: true },
+    { x: 216, y: 49, h: 37, up: false },
+    { x: 240, y: 25, h: 43, up: true },
+    { x: 264, y: 32, h: 32, up: false }
+  ];
+  const titles: Record<number, string> = {
+    2: "КАК УСТРОЕНА СВЕЧА",
+    3: "ПОДДЕРЖКА И СОПРОТИВЛЕНИЕ",
+    4: "ПРИМЕР РИСКА В СДЕЛКЕ",
+    7: "ОБЪЁМ ТОРГОВ",
+    8: "ПРАВИЛА ТОРГОВОЙ СТРАТЕГИИ",
+    9: "СТРУКТУРА РЫНКА",
+    10: "ПРОБОЙ И РЕТЕСТ"
+  };
+  const title = titles[lessonIndex] || "ПРИМЕР ДВИЖЕНИЯ ЦЕНЫ";
+  return (
+    <div className="lesson-visual">
+      <div className="visual-heading">
+        <span>ГРАФИЧЕСКИЙ ПРИМЕР</span>
+        <strong>{title}</strong>
+      </div>
+      <svg viewBox="0 0 320 174" role="img" aria-label={title}>
+        <defs>
+          <linearGradient id="chartGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#18385b" />
+            <stop offset="100%" stopColor="#0b1728" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="320" height="174" rx="12" fill="url(#chartGlow)" />
+        {[28, 62, 96, 130].map(y => <line key={y} x1="12" y1={y} x2="308" y2={y} stroke="#ffffff12" strokeDasharray="3 5" />)}
+        {[48, 96, 144, 192, 240, 288].map(x => <line key={x} x1={x} y1="12" x2={x} y2="145" stroke="#ffffff0c" />)}
+        {candles.map((c, i) => (
+          <g key={i}>
+            <line x1={c.x + 6} y1={c.y - 13} x2={c.x + 6} y2={c.y + c.h + 12} stroke={c.up ? "#25c995" : "#f16d78"} strokeWidth="1.5" />
+            <rect x={c.x} y={c.y} width="12" height={c.h} rx="1.5" fill={c.up ? "#25c995" : "#f16d78"} />
+          </g>
+        ))}
+        {(lessonIndex === 3 || lessonIndex === 9) && <>
+          <rect x="12" y="104" width="296" height="12" fill="#28c995" opacity=".13" />
+          <line x1="12" y1="104" x2="308" y2="104" stroke="#25c995" strokeDasharray="5 4" />
+          <line x1="12" y1="48" x2="308" y2="48" stroke="#f0b84b" strokeDasharray="5 4" />
+          <text x="15" y="99" fill="#5be0b2" fontSize="8">ПОДДЕРЖКА</text>
+          <text x="15" y="42" fill="#f0c66c" fontSize="8">СОПРОТИВЛЕНИЕ</text>
+        </>}
+        {lessonIndex === 4 && <>
+          <line x1="12" y1="52" x2="308" y2="52" stroke="#f0b84b" strokeDasharray="4 4" />
+          <line x1="12" y1="112" x2="308" y2="112" stroke="#f16d78" strokeDasharray="4 4" />
+          <rect x="12" y="53" width="296" height="58" fill="#25c995" opacity=".07" />
+          <text x="16" y="45" fill="#f0c66c" fontSize="8">ЦЕЛЬ</text>
+          <text x="16" y="125" fill="#f58a91" fontSize="8">СТОП-ЛОСС</text>
+        </>}
+        {lessonIndex === 10 && <>
+          <line x1="12" y1="92" x2="308" y2="92" stroke="#f0b84b" strokeDasharray="5 4" />
+          <path d="M205 111 L226 75 L244 91 L264 63 L284 42" fill="none" stroke="#f0b84b" strokeWidth="1.5" strokeDasharray="3 3" />
+          <text x="14" y="86" fill="#f0c66c" fontSize="8">ПРОБИТАЯ ЗОНА</text>
+          <text x="226" y="145" fill="#f0c66c" fontSize="8">РЕТЕСТ</text>
+        </>}
+        {lessonIndex === 2 && <>
+          <line x1="30" y1="41" x2="30" y2="128" stroke="#f0c66c" strokeWidth="1.2" />
+          <line x1="24" y1="41" x2="36" y2="41" stroke="#f0c66c" />
+          <line x1="24" y1="128" x2="36" y2="128" stroke="#f0c66c" />
+          <text x="42" y="39" fill="#f0c66c" fontSize="8">ТЕНЬ</text>
+          <text x="42" y="119" fill="#f0c66c" fontSize="8">ТЕЛО</text>
+        </>}
+        {lessonIndex === 7 && [18, 30, 13, 44, 26, 51, 20, 38, 57, 31, 46].map((h, i) =>
+          <rect key={i} x={25 + i * 25} y={155 - h} width="10" height={h} rx="1" fill="#4f9fff" opacity=".85" />
+        )}
+        <text x="12" y="165" fill="#8198b6" fontSize="7">УСЛОВНАЯ СХЕМА · НЕ СИГНАЛ К СДЕЛКЕ</text>
+      </svg>
+      <p>Схема помогает понять принцип. На реальном рынке цена может вести себя иначе — проверяй контекст и риск.</p>
+    </div>
   );
 }
 
