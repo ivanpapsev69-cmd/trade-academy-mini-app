@@ -3,8 +3,8 @@
 
 :root {
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  color: #e5eaf2;
-  background: #080d16;
+  color: #142b4d;
+  background: #edf4ff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -16,7 +16,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #080d16;
+  background: #edf4ff;
 }
 
 button {
@@ -31,8 +31,8 @@ button {
   margin: 0 auto;
   padding: env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(ellipse at 100% 0%, #151f2d 0%, transparent 42%),
-    linear-gradient(180deg, #0d1420 0%, #080d16 100%);
+    radial-gradient(ellipse at 100% 0%, #d7eaff 0%, transparent 42%),
+    linear-gradient(180deg, #f8fbff 0%, #edf4ff 100%);
   position: relative;
 }
 
@@ -41,18 +41,18 @@ button {
   display: flex;
   align-items: center;
   gap: 11px;
-  border-bottom: 1px solid #263449;
+  border-bottom: 1px solid #dce8f8;
 }
 
 .brand-mark {
   height: 42px;
   width: 42px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #c69a45, #8e682c);
+  background: linear-gradient(135deg, #0879e8, #0750b5);
   color: white;
   display: grid;
   place-items: center;
-  box-shadow: 0 5px 14px #c69a4533;
+  box-shadow: 0 5px 14px #0879e833;
 }
 
 .brand {
@@ -64,12 +64,12 @@ button {
 
 .brand strong {
   font-size: 13px;
-  color: #f0f2f6;
+  color: #102b50;
 }
 
 .brand span {
   font-size: 11px;
-  color: #9aa8bb;
+  color: #7185a2;
 }
 
 .free-pill,
@@ -77,9 +77,9 @@ button {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .08em;
-  color: #d9b66c;
-  background: #211d16;
-  border: 1px solid #5a4829;
+  color: #0867cb;
+  background: #e4f1ff;
+  border: 1px solid #c8e1ff;
   border-radius: 20px;
   padding: 6px 9px;
 }
@@ -96,7 +96,7 @@ button {
   font-size: 10px;
   letter-spacing: .15em;
   font-weight: 700;
-  color: #d3aa5d;
+  color: #0876df;
   margin: 0 0 12px;
 }
 
@@ -106,18 +106,18 @@ h1 {
   letter-spacing: -.04em;
   margin: 0 0 12px;
   font-weight: 800;
-  color: #f0f2f6;
+  color: #10294b;
 }
 
 h2 {
   font-size: 16px;
   margin: 26px 0 12px;
   letter-spacing: -.02em;
-  color: #e2e7ef;
+  color: #18395f;
 }
 
 .muted {
-  color: #9aa8bb;
+  color: #71839d;
   font-size: 13px;
   line-height: 1.6;
   margin: 0 0 18px;
@@ -134,10 +134,10 @@ h2 {
 .quiz-card,
 .profile-card,
 .lesson-content {
-  background: #111a27;
-  border: 1px solid #263449;
+  background: #ffffff;
+  border: 1px solid #dce8f7;
   border-radius: 17px;
-  box-shadow: 0 5px 18px #00000055;
+  box-shadow: 0 5px 18px #214c8010;
 }
 
 .progress-card {
@@ -150,23 +150,23 @@ h2 {
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #e2e7ef;
+  color: #18395f;
 }
 
 .card-heading svg {
-  color: #d3aa5d;
+  color: #0875df;
 }
 
 .progress-number {
   font-size: 32px;
   font-weight: 800;
   margin: 13px 0 9px;
-  color: #c69a45;
+  color: #075fbd;
 }
 
 .progress-number small {
   font-size: 16px;
-  color: #9aa8bb;
+  color: #71839d;
   margin-left: 2px;
 }
 
@@ -180,7 +180,7 @@ h2 {
 
 .progress-track div {
   height: 100%;
-  background: linear-gradient(90deg, #d8b56d, #9b7538);
+  background: linear-gradient(90deg, #168cff, #0758c5);
   border-radius: 9px;
   transition: width .2s;
 }
@@ -194,15 +194,15 @@ h2 {
   gap: 10px;
   text-align: left;
   background: linear-gradient(135deg, #087de8, #064aa8);
-  color: #111a27;
+  color: #ffffff;
   border: none;
-  box-shadow: 0 9px 22px #c69a4533;
+  box-shadow: 0 9px 22px #086bd533;
 }
 
 .featured-lesson .tag {
-  background: #111a2725;
-  border-color: #111a2755;
-  color: #111a27;
+  background: #ffffff25;
+  border-color: #ffffff55;
+  color: #ffffff;
 }
 
 .featured-lesson strong {
@@ -217,7 +217,7 @@ h2 {
 .button-line {
   display: flex;
   align-items: center;
-  color: #111a27;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   margin-top: 3px;
@@ -242,7 +242,7 @@ h2 {
 }
 
 .market-card > span {
-  color: #d3aa5d;
+  color: #0875df;
 }
 
 .market-card strong {
@@ -252,14 +252,14 @@ h2 {
 
 .market-card small {
   font-size: 11px;
-  color: #9aa8bb;
+  color: #71839d;
 }
 
 .notice {
   display: flex;
   gap: 9px;
   align-items: flex-start;
-  color: #9aa8bb;
+  color: #71839d;
   font-size: 10px;
   line-height: 1.5;
   margin: 22px 2px;
@@ -267,7 +267,7 @@ h2 {
 
 .notice svg {
   flex: none;
-  color: #d3aa5d;
+  color: #0875df;
 }
 
 .lesson-row {
@@ -278,24 +278,24 @@ h2 {
   padding: 13px;
   margin: 10px 0;
   text-align: left;
-  color: #e2e7ef;
+  color: #18395f;
 }
 
 .lesson-index {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: #252b35;
+  background: #e6f1ff;
   display: grid;
   place-items: center;
-  color: #d9b66c;
+  color: #0867cb;
   font-size: 12px;
   flex: none;
 }
 
 .lesson-index.is-done {
-  background: #19382f;
-  color: #55c69b;
+  background: #d9f5e8;
+  color: #148653;
 }
 
 .lesson-info {
@@ -312,7 +312,7 @@ h2 {
 .lesson-info small,
 .duration {
   font-size: 10px;
-  color: #9aa8bb;
+  color: #71839d;
 }
 
 .duration {
@@ -325,7 +325,7 @@ h2 {
 .back-button {
   background: none;
   border: 0;
-  color: #d3aa5d;
+  color: #0875df;
   padding: 0;
   margin: 0 0 22px;
   font-size: 13px;
@@ -336,7 +336,7 @@ h2 {
   padding: 18px;
   margin: 23px 0;
   line-height: 1.7;
-  color: #c4ccd8;
+  color: #405875;
   font-size: 13px;
 }
 
@@ -352,17 +352,17 @@ h2 {
   margin-top: 19px;
   padding: 14px;
   border-radius: 12px;
-  background: #211d16;
-  border: 1px solid #5a4829;
+  background: #eaf4ff;
+  border: 1px solid #c9e2ff;
   display: flex;
   flex-direction: column;
   gap: 7px;
   font-size: 12px;
-  color: #d5c8aa;
+  color: #34516f;
 }
 
 .takeaway strong {
-  color: #d9b66c;
+  color: #0867cb;
 }
 
 .primary-button,
@@ -377,8 +377,8 @@ h2 {
 }
 
 .primary-button {
-  background: linear-gradient(135deg, #d8b56d, #8e682c);
-  color: #111a27;
+  background: linear-gradient(135deg, #168cff, #0755bd);
+  color: #ffffff;
   box-shadow: 0 6px 16px #0874df30;
 }
 
@@ -388,8 +388,8 @@ h2 {
 }
 
 .secondary-button {
-  background: #242a34;
-  color: #c69a45;
+  background: #e7f1ff;
+  color: #075fbd;
   border: 1px solid #c9e1ff;
 }
 
@@ -406,18 +406,18 @@ h2 {
   display: block;
   width: 100%;
   text-align: left;
-  background: #192332;
-  border: 1px solid #303b4a;
+  background: #f5f8fd;
+  border: 1px solid #dce7f5;
   border-radius: 12px;
   padding: 13px;
   margin: 9px 0;
   font-size: 12px;
-  color: #d6deea;
+  color: #294462;
 }
 
 .answer.selected {
-  border-color: #d3aa5d;
-  background: #2b2923;
+  border-color: #0875df;
+  background: #e5f2ff;
   color: #0755ad;
 }
 
@@ -433,13 +433,13 @@ h2 {
 }
 
 .feedback.good {
-  background: #19382f;
-  color: #55c69b;
+  background: #e0f7eb;
+  color: #176b43;
 }
 
 .feedback.bad {
-  background: #3a2226;
-  color: #f08b8e;
+  background: #fff0f0;
+  color: #a53d3d;
 }
 
 .profile-card {
@@ -448,11 +448,11 @@ h2 {
   align-items: center;
   gap: 12px;
   padding: 25px;
-  color: #d3aa5d;
+  color: #0875df;
 }
 
 .profile-card strong {
-  color: #e2e7ef;
+  color: #18395f;
 }
 
 .stats {
@@ -464,8 +464,8 @@ h2 {
 
 .stats div {
   padding: 17px;
-  background: #111a27;
-  border: 1px solid #263449;
+  background: #ffffff;
+  border: 1px solid #dce8f7;
   border-radius: 15px;
   display: flex;
   flex-direction: column;
@@ -474,12 +474,12 @@ h2 {
 
 .stats strong {
   font-size: 25px;
-  color: #c69a45;
+  color: #075fbd;
 }
 
 .stats span {
   font-size: 11px;
-  color: #9aa8bb;
+  color: #71839d;
 }
 
 .bottom-nav {
@@ -492,7 +492,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: rgba(255, 255, 255, .96);
-  border-top: 1px solid #263449;
+  border-top: 1px solid #dce8f7;
   backdrop-filter: blur(16px);
   z-index: 5;
   box-shadow: 0 -5px 18px #214c800d;
@@ -501,7 +501,7 @@ h2 {
 .nav-item {
   border: 0;
   background: transparent;
-  color: #8999ad;
+  color: #8395ad;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -516,22 +516,21 @@ h2 {
 }
 
 .nav-item.active {
-  color: #d3aa5d;
+  color: #0875df;
   font-weight: 700;
 }
 
 @media (min-width: 600px) {
   .app-shell {
-    border-left: 1px solid #263449;
-    border-right: 1px solid #263449;
+    border-left: 1px solid #dce8f7;
+    border-right: 1px solid #dce8f7;
   }
 
   .bottom-nav {
-    border-left: 1px solid #263449;
-    border-right: 1px solid #263449;
+    border-left: 1px solid #dce8f7;
+    border-right: 1px solid #dce8f7;
   }
 }
-
 
 .lesson-visual {
   overflow: hidden;
