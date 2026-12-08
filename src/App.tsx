@@ -588,111 +588,83 @@ export default function App() {
 }
 
 function LessonVisual({ lessonIndex }: { lessonIndex: number }) {
-  const candles = [
-    { x: 20, o: 116, c: 105, h: 96, l: 124, v: 25 },
-    { x: 35, o: 105, c: 111, h: 99, l: 119, v: 18 },
-    { x: 50, o: 111, c: 91, h: 85, l: 116, v: 34 },
-    { x: 65, o: 91, c: 96, h: 82, l: 105, v: 22 },
-    { x: 80, o: 96, c: 78, h: 70, l: 101, v: 42 },
-    { x: 95, o: 78, c: 84, h: 72, l: 91, v: 28 },
-    { x: 110, o: 84, c: 65, h: 58, l: 89, v: 48 },
-    { x: 125, o: 65, c: 70, h: 59, l: 78, v: 24 },
-    { x: 140, o: 70, c: 53, h: 47, l: 75, v: 40 },
-    { x: 155, o: 53, c: 60, h: 45, l: 66, v: 31 },
-    { x: 170, o: 60, c: 43, h: 36, l: 64, v: 53 },
-    { x: 185, o: 43, c: 49, h: 35, l: 57, v: 29 },
-    { x: 200, o: 49, c: 31, h: 25, l: 54, v: 45 },
-    { x: 215, o: 31, c: 39, h: 23, l: 46, v: 33 },
-    { x: 230, o: 39, c: 22, h: 16, l: 45, v: 58 },
-    { x: 245, o: 22, c: 29, h: 14, l: 36, v: 38 },
-    { x: 260, o: 29, c: 17, h: 10, l: 34, v: 46 }
+  const lessons = [
+    { title: "ЧТО ТАКОЕ ТРЕЙДИНГ?", note: "Покупатели и продавцы формируют движение цены" },
+    { title: "КАК РАБОТАЮТ БИРЖИ?", note: "Заявки встречаются на организованной площадке" },
+    { title: "ЯПОНСКИЕ СВЕЧИ", note: "Открытие · максимум · минимум · закрытие" },
+    { title: "ПОДДЕРЖКА И СОПРОТИВЛЕНИЕ", note: "Ценовые области интереса покупателей и продавцов" },
+    { title: "УПРАВЛЕНИЕ РИСКАМИ", note: "Сначала риск и стоп, затем возможная цель" },
+    { title: "КАК ВЫБРАТЬ БРОКЕРА?", note: "Проверяй регулирование, комиссии и вывод средств" },
+    { title: "ДЕМО ИЛИ РЕАЛЬНЫЙ СЧЁТ?", note: "Начни с практики без риска реальными деньгами" },
+    { title: "СТИЛИ ТОРГОВЛИ", note: "Разные подходы отличаются временем удержания сделки" },
+    { title: "ТОРГОВАЯ СТРАТЕГИЯ", note: "План заранее определяет условия входа и выхода" },
+    { title: "ПАТТЕРНЫ И УРОВНИ", note: "Фигуры помогают читать контекст графика" },
+    { title: "ПРОБОЙ И РЕТЕСТ", note: "Дождись подтверждения возврата к уровню" }
   ];
-  const titles: Record<number, string> = {
-    2: "ЯПОНСКИЕ СВЕЧИ · OHLC",
-    3: "ЗОНЫ ПОДДЕРЖКИ И СОПРОТИВЛЕНИЯ",
-    4: "ПРИМЕР СТОП-ЛОССА И ЦЕЛИ",
-    7: "ЦЕНА И ТОРГОВЫЙ ОБЪЁМ",
-    8: "ПЛАН АНАЛИЗА РЫНКА",
-    9: "СТРУКТУРА HH / HL",
-    10: "ПРОБОЙ УРОВНЯ И РЕТЕСТ"
-  };
-  const title = titles[lessonIndex] || "ДВИЖЕНИЕ ЦЕНЫ";
-  const showLevels = lessonIndex === 3 || lessonIndex === 9;
-  const showRisk = lessonIndex === 4;
-  const showBreakout = lessonIndex === 10;
+  const lesson = lessons[Math.max(0, Math.min(10, lessonIndex))] || lessons[0];
+  const grid = <g stroke="#dbe6f3" strokeDasharray="4 5" strokeWidth="1">{[35, 75, 115, 155].map(y => <line key={y} x1="20" y1={y} x2="340" y2={y} />)}{[70, 130, 190, 250, 310].map(x => <line key={x} x1={x} y1="18" x2={x} y2="170" />)}</g>;
+  const candle = (x: number, open: number, close: number, high: number, low: number, key: number) => <g key={key}><line x1={x+9} y1={high} x2={x+9} y2={low} stroke={close<open ? "#16a477" : "#e16d78"} strokeWidth="2"/><rect x={x} y={Math.min(open,close)} width="18" height={Math.max(5,Math.abs(close-open))} rx="2" fill={close<open ? "#16a477" : "#e16d78"}/></g>;
   return (
     <div className="lesson-visual">
-      <div className="visual-heading">
-        <span>УЧЕБНЫЙ ГРАФИК · СВЕЧНОЙ АНАЛИЗ</span>
-        <strong>{title}</strong>
-      </div>
-      <div className="chart-toolbar">
-        <span className="chart-symbol">EUR/USD</span>
-        <span>H1</span>
-        <span>OHLC</span>
-        <span className="chart-live-dot">● ДЕМО</span>
-      </div>
-      <svg viewBox="0 0 320 208" role="img" aria-label={title}>
-        <defs>
-          <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#111b29" />
-            <stop offset="100%" stopColor="#0a111b" />
-          </linearGradient>
-        </defs>
-        <rect width="320" height="208" rx="9" fill="url(#chartGlow)" />
-        {[18, 48, 78, 108, 138].map(y => <line key={y} x1="8" y1={y} x2="294" y2={y} stroke="#ffffff12" strokeDasharray="3 4" />)}
-        {[20, 65, 110, 155, 200, 245, 290].map(x => <line key={x} x1={x} y1="8" x2={x} y2="174" stroke="#ffffff0b" />)}
-        <text x="298" y="20" fill="#8493a7" fontSize="7">1.0860</text>
-        <text x="298" y="50" fill="#8493a7" fontSize="7">1.0840</text>
-        <text x="298" y="80" fill="#8493a7" fontSize="7">1.0820</text>
-        <text x="298" y="110" fill="#8493a7" fontSize="7">1.0800</text>
-        <text x="298" y="140" fill="#8493a7" fontSize="7">1.0780</text>
-        {showLevels && <>
-          <rect x="8" y="100" width="286" height="12" fill="#c69a45" opacity=".12" />
-          <line x1="8" y1="100" x2="294" y2="100" stroke="#d8ad5a" strokeDasharray="5 3" />
-          <line x1="8" y1="52" x2="294" y2="52" stroke="#d8ad5a" strokeDasharray="5 3" />
-          <text x="12" y="95" fill="#e2bd69" fontSize="7">ПОДДЕРЖКА</text>
-          <text x="12" y="47" fill="#e2bd69" fontSize="7">СОПРОТИВЛЕНИЕ</text>
+      <div className="visual-heading"><span>ИЛЛЮСТРАЦИЯ К УРОКУ</span><strong>{lesson.title}</strong></div>
+      <svg viewBox="0 0 360 190" role="img" aria-label={lesson.title}>
+        <rect width="360" height="190" rx="12" fill="#f7fbff" />
+        {grid}
+        {lessonIndex === 0 && <>
+          <path d="M28 130 C65 130 68 82 105 82 S150 130 185 102 S240 45 278 65 S315 42 336 28" fill="none" stroke="#1478d4" strokeWidth="4" strokeLinecap="round"/>
+          <circle cx="82" cy="82" r="15" fill="#e5f2ff" stroke="#1478d4" strokeWidth="2"/><circle cx="270" cy="65" r="15" fill="#e5f2ff" stroke="#1478d4" strokeWidth="2"/>
+          <text x="82" y="86" textAnchor="middle" fontSize="10" fill="#145b9b" fontWeight="700">BUY</text><text x="270" y="69" textAnchor="middle" fontSize="10" fill="#145b9b" fontWeight="700">SELL</text>
+          <text x="180" y="174" textAnchor="middle" fontSize="11" fill="#59718c">СПРОС  ↔  ПРЕДЛОЖЕНИЕ</text>
         </>}
-        {showRisk && <>
-          <rect x="8" y="28" width="286" height="48" fill="#31b98a" opacity=".09" />
-          <rect x="8" y="112" width="286" height="28" fill="#e46e72" opacity=".12" />
-          <line x1="8" y1="28" x2="294" y2="28" stroke="#31b98a" strokeDasharray="4 3" />
-          <line x1="8" y1="112" x2="294" y2="112" stroke="#e46e72" strokeDasharray="4 3" />
-          <text x="12" y="23" fill="#55d4a5" fontSize="7">ЦЕЛЬ · TAKE PROFIT</text>
-          <text x="12" y="151" fill="#f08b8e" fontSize="7">СТОП-ЛОСС</text>
+        {lessonIndex === 1 && <>
+          <path d="M55 75 L180 24 L305 75 Z" fill="#dceeff" stroke="#1478d4" strokeWidth="3"/><rect x="70" y="75" width="220" height="78" rx="4" fill="#e9f4ff" stroke="#1478d4" strokeWidth="3"/>
+          {[95,145,195,245].map(x=><g key={x}><rect x={x} y="91" width="24" height="62" rx="3" fill="#fff" stroke="#8dbce8" strokeWidth="2"/></g>)}
+          <text x="180" y="174" textAnchor="middle" fontSize="11" fill="#59718c">БИРЖА · ЗАЯВКИ · СДЕЛКИ</text>
         </>}
-        {showBreakout && <>
-          <line x1="8" y1="87" x2="294" y2="87" stroke="#d8ad5a" strokeDasharray="5 3" />
-          <path d="M188 108 L207 91 L222 99 L239 67 L253 78 L272 39" fill="none" stroke="#e2bd69" strokeWidth="1.5" strokeDasharray="3 3" />
-          <text x="12" y="82" fill="#e2bd69" fontSize="7">УРОВЕНЬ</text>
-          <text x="218" y="119" fill="#e2bd69" fontSize="7">РЕТЕСТ</text>
+        {lessonIndex === 2 && <>
+          {candle(55,105,65,45,128,1)}{candle(105,72,112,55,130,2)}{candle(155,118,78,60,140,3)}{candle(205,82,48,35,98,4)}{candle(255,52,92,38,115,5)}
+          <text x="290" y="32" fontSize="10" fill="#1478d4">HIGH</text><text x="290" y="145" fontSize="10" fill="#1478d4">LOW</text>
+          <path d="M275 36 L266 36 L266 42 M275 140 L266 140 L266 134" stroke="#1478d4" fill="none" strokeWidth="1.5"/>
         </>}
-        {candles.map((c, i) => {
-          const rising = c.c < c.o;
-          const color = rising ? "#35c69a" : "#e07178";
-          return (
-            <g key={i}>
-              <line x1={c.x + 5} y1={c.h} x2={c.x + 5} y2={c.l} stroke={color} strokeWidth="1.2" />
-              <rect x={c.x} y={Math.min(c.o, c.c)} width="10" height={Math.max(3, Math.abs(c.o - c.c))} rx="1" fill={color} />
-            </g>
-          );
-        })}
-        <line x1="8" y1="174" x2="294" y2="174" stroke="#ffffff20" />
-        {candles.map((c, i) => (
-          <rect key={i} x={c.x + 1} y={171 - c.v * .65} width="8" height={c.v * .65} rx="1" fill="#c69a45" opacity=".65" />
-        ))}
-        <text x="8" y="190" fill="#8b9bb0" fontSize="7">ОБЪЁМ</text>
-        <text x="8" y="202" fill="#718198" fontSize="7">09:00</text>
-        <text x="130" y="202" fill="#718198" fontSize="7">12:00</text>
-        <text x="250" y="202" fill="#718198" fontSize="7">15:00</text>
+        {lessonIndex === 3 && <>
+          <rect x="20" y="118" width="320" height="24" rx="4" fill="#dff2eb"/><rect x="20" y="48" width="320" height="24" rx="4" fill="#fff0e2"/>
+          <path d="M25 104 L55 92 L85 108 L115 80 L145 91 L175 72 L205 90 L235 77 L265 91 L295 63 L335 78" fill="none" stroke="#1478d4" strokeWidth="3"/>
+          <text x="28" y="135" fontSize="10" fill="#16835f" fontWeight="700">ПОДДЕРЖКА</text><text x="28" y="64" fontSize="10" fill="#bd7830" fontWeight="700">СОПРОТИВЛЕНИЕ</text>
+        </>}
+        {lessonIndex === 4 && <>
+          <rect x="25" y="28" width="310" height="54" rx="6" fill="#e1f5ed"/><rect x="25" y="82" width="310" height="72" rx="6" fill="#fff0f0"/>
+          <line x1="25" y1="82" x2="335" y2="82" stroke="#1478d4" strokeDasharray="5 4" strokeWidth="2"/>
+          <path d="M65 126 L115 126 L145 92 L185 92" stroke="#1478d4" strokeWidth="3" fill="none"/><path d="M180 85 L190 92 L180 99" stroke="#1478d4" strokeWidth="3" fill="none"/>
+          <text x="36" y="48" fontSize="12" fill="#16835f" fontWeight="700">ВОЗМОЖНАЯ ЦЕЛЬ</text><text x="36" y="145" fontSize="12" fill="#cf5964" fontWeight="700">ОГРАНИЧЕНИЕ РИСКА</text>
+        </>}
+        {lessonIndex === 5 && <>
+          <rect x="94" y="22" width="172" height="132" rx="12" fill="#e7f3ff" stroke="#1478d4" strokeWidth="3"/><path d="M135 70 L180 42 L225 70" fill="none" stroke="#1478d4" strokeWidth="4"/><path d="M145 72 V112 M180 72 V112 M215 72 V112" stroke="#1478d4" strokeWidth="7"/><path d="M125 120 H235" stroke="#1478d4" strokeWidth="4"/>
+          <path d="M180 8 L196 17 V34 Q196 48 180 55 Q164 48 164 34 V17 Z" fill="#fff" stroke="#16a477" strokeWidth="2"/><path d="M173 30 L178 35 L188 23" fill="none" stroke="#16a477" strokeWidth="2.5"/>
+        </>}
+        {lessonIndex === 6 && <>
+          <rect x="55" y="26" width="250" height="126" rx="12" fill="#e7f3ff" stroke="#1478d4" strokeWidth="3"/><rect x="70" y="40" width="220" height="88" rx="5" fill="#fff"/><path d="M82 104 L112 88 L140 96 L170 67 L200 79 L230 55 L278 65" fill="none" stroke="#16a477" strokeWidth="3"/><path d="M145 152 V166 M215 152 V166 M125 166 H235" stroke="#1478d4" strokeWidth="4" strokeLinecap="round"/>
+          <circle cx="180" cy="15" r="12" fill="#e2f5ed" stroke="#16a477" strokeWidth="2"/><path d="M175 15 L179 19 L186 10" fill="none" stroke="#16a477" strokeWidth="2"/>
+        </>}
+        {lessonIndex === 7 && <>
+          {[{x:35,w:75,t:"SCALP",s:"минуты"},{x:145,w:75,t:"DAY",s:"день"},{x:255,w:75,t:"SWING",s:"дни"}].map(a=><g key={a.t}><rect x={a.x} y="38" width={a.w} height="94" rx="9" fill="#e7f3ff" stroke="#9bc8ef" strokeWidth="2"/><path d={a.t==="SCALP"?"M45 95 L58 78 L69 91 L90 55":a.t==="DAY"?"M155 104 L169 82 L184 90 L207 59":"M265 108 L280 92 L295 65 L320 44"} fill="none" stroke="#1478d4" strokeWidth="3"/><text x={a.x+a.w/2} y="25" textAnchor="middle" fontSize="11" fill="#145b9b" fontWeight="700">{a.t}</text><text x={a.x+a.w/2} y="149" textAnchor="middle" fontSize="10" fill="#59718c">{a.s}</text></g>)}
+        </>}
+        {lessonIndex === 8 && <>
+          {[{x:18,t:"АНАЛИЗ"},{x:132,t:"ВХОД"},{x:246,t:"ВЫХОД"}].map((a,i)=><g key={a.t}><rect x={a.x} y="62" width="96" height="58" rx="9" fill="#e7f3ff" stroke="#1478d4" strokeWidth="2"/><text x={a.x+48} y="96" textAnchor="middle" fontSize="12" fill="#145b9b" fontWeight="700">{a.t}</text>{i<2&&<path d={`M${a.x+98} 91 H${a.x+112} M${a.x+105} 85 L${a.x+112} 91 L${a.x+105} 97`} stroke="#1478d4" strokeWidth="2" fill="none"/>}</g>)}
+          <text x="180" y="153" textAnchor="middle" fontSize="11" fill="#59718c">ПРАВИЛА ДО НАЧАЛА СДЕЛКИ</text>
+        </>}
+        {lessonIndex === 9 && <>
+          <path d="M28 135 L78 82 L125 111 L177 54 L222 92 L278 35 L332 63" fill="none" stroke="#1478d4" strokeWidth="3.5" strokeLinejoin="round"/>
+          {[[78,82,"HH"],[125,111,"HL"],[177,54,"HH"],[222,92,"HL"],[278,35,"HH"]].map(([x,y,t])=><g key={String(t)+String(x)}><circle cx={Number(x)} cy={Number(y)} r="5" fill="#16a477"/><text x={Number(x)} y={Number(y)-12} textAnchor="middle" fontSize="10" fill="#16835f" fontWeight="700">{t}</text></g>)}
+          <text x="180" y="174" textAnchor="middle" fontSize="11" fill="#59718c">ВОСХОДЯЩАЯ СТРУКТУРА</text>
+        </>}
+        {lessonIndex === 10 && <>
+          <line x1="22" y1="90" x2="338" y2="90" stroke="#e5a23a" strokeWidth="2.5" strokeDasharray="6 4"/>
+          <path d="M28 132 L60 120 L92 130 L124 100 L156 109 L188 55 L220 32 L250 88 L278 74 L310 42 L338 25" fill="none" stroke="#1478d4" strokeWidth="3.5" strokeLinejoin="round"/>
+          <circle cx="250" cy="88" r="7" fill="#fff" stroke="#e5a23a" strokeWidth="3"/><path d="M250 103 V128 M244 122 L250 128 L256 122" stroke="#e5a23a" strokeWidth="2" fill="none"/>
+          <text x="28" y="80" fontSize="10" fill="#bd7830" fontWeight="700">УРОВЕНЬ</text><text x="260" y="120" fontSize="10" fill="#bd7830" fontWeight="700">РЕТЕСТ</text>
+        </>}
       </svg>
-      <div className="chart-legend">
-        <span><i className="legend-up" /> Рост</span>
-        <span><i className="legend-down" /> Снижение</span>
-        <span><i className="legend-gold" /> Уровни</span>
-      </div>
-      <p>Условный учебный пример, не реальные котировки и не торговый сигнал. Всегда проверяй контекст и риск.</p>
+      <p>{lesson.note}. Условная учебная иллюстрация, не реальные котировки и не торговый сигнал.</p>
     </div>
   );
 }
