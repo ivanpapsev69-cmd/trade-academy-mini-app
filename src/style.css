@@ -536,10 +536,10 @@ h2 {
   overflow: hidden;
   margin: 20px 0;
   padding: 14px;
-  border: 1px solid #263c58;
+  border: 1px solid #d8e6f5;
   border-radius: 17px;
-  background: linear-gradient(145deg, #101f33, #0a1422);
-  box-shadow: 0 9px 24px #06101e22;
+  background: #ffffff;
+  box-shadow: 0 9px 24px #1d4d7810;
 }
 .visual-heading {
   display: flex;
@@ -548,13 +548,13 @@ h2 {
   margin: 0 0 12px;
 }
 .visual-heading span {
-  color: #7f9cbd;
+  color: #1478d4;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .14em;
 }
 .visual-heading strong {
-  color: #f2f6fc;
+  color: #142b4d;
   font-size: 12px;
   letter-spacing: .04em;
 }
@@ -565,7 +565,7 @@ h2 {
   border-radius: 12px;
 }
 .lesson-visual > p {
-  color: #9aacc3;
+  color: #718198;
   font-size: 10px;
   line-height: 1.5;
   margin: 10px 1px 0;
