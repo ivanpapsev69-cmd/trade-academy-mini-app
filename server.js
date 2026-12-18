@@ -39,7 +39,6 @@ const saveUsers = async () => {
 };
 
 const app = express();
-app.get("/", (_req, res) => res.status(200).send("Trading Academy server is running."));
 app.get("/health", (_req, res) => res.json({ ok: true, service: "trading-academy" }));
 app.use(express.static(path.resolve("dist")));
 app.get("*", (req, res, next) => {
