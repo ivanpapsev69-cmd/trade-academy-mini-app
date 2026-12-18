@@ -1,4 +1,3 @@
-
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
     return res.status(405).send("Method not allowed");
@@ -46,7 +45,85 @@ export default async function handler(req: any, res: any) {
     });
   };
 
+  const adminKeyboard = {
+    inline_keyboard: [
+      [{ text: "📨 Создать рассылку", callback_data: "admin_broadcast" }],
+      [
+        { text: "👥 Подписчики", callback_data: "admin_subscribers" },
+        { text: "📊 Статистика", callback_data: "admin_stats" },
+      ],
+      [{ text: "🔄 Обновить панель", callback_data: "admin_home" }],
+    ],
+  };
+
+  const sendAdminPanel = async (chatId: string) => {
+    await telegram("sendMessage", {
+      chat_id: chatId,
+      text:
+        "👑 ПАНЕЛЬ ВЛАДЕЛЬЦА\n" +
+        "TRADE ACADEMY\n\n" +
+        "Выбери нужное действие:",
+      reply_markup: adminKeyboard,
+    });
+  };
+
   try {
+    // Обработка нажатий на кнопки панели владельца.
+    const callback = req.body?.callback_query;
+    if (callback?.message?.chat?.id) {
+      const callbackChatId = String(callback.message.chat.id);
+      if (callbackChatId !== ADMIN || String(callback.from?.id) !== ADMIN) {
+        await telegram("answerCallbackQuery", {
+          callback_query_id: callback.id,
+          text: "Доступ запрещён",
+          show_alert: true,
+        });
+        return res.status(200).send("OK");
+      }
+
+      const action = callback.data;
+      await telegram("answerCallbackQuery", {
+        callback_query_id: callback.id,
+      });
+
+      if (action === "admin_home") {
+        await sendAdminPanel(callbackChatId);
+      } else if (action === "admin_broadcast") {
+        await telegram("sendMessage", {
+          chat_id: callbackChatId,
+          text:
+            "📨 СОЗДАНИЕ РАССЫЛКИ\n\n" +
+            "Отправь следующим сообщением:\n" +
+            "/broadcast Текст сообщения\n\n" +
+            "Чтобы отправить фотографию, добавь команду /broadcast в подпись к фото.",
+        });
+      } else if (action === "admin_subscribers" || action === "admin_stats") {
+        const result = await db("subscribers?select=chat_id,is_active");
+        if (!result.ok) {
+          await telegram("sendMessage", {
+            chat_id: callbackChatId,
+            text: "Не удалось получить данные подписчиков. Проверь подключение Supabase.",
+            reply_markup: adminKeyboard,
+          });
+        } else {
+          const users = await result.json();
+          const active = users.filter((user: any) => user.is_active === true).length;
+          const inactive = users.length - active;
+          await telegram("sendMessage", {
+            chat_id: callbackChatId,
+            text:
+              (action === "admin_subscribers" ? "👥 ПОДПИСЧИКИ" : "📊 СТАТИСТИКА") +
+              "\n\nВсего записей: " + users.length +
+              "\nАктивных: " + active +
+              "\nОтключили уведомления: " + inactive,
+            reply_markup: adminKeyboard,
+          });
+        }
+      }
+
+      return res.status(200).send("OK");
+    }
+
     const message = req.body?.message;
     if (!message?.chat?.id) {
       return res.status(200).send("OK");
@@ -95,6 +172,18 @@ export default async function handler(req: any, res: any) {
       return res.status(200).send("OK");
     }
 
+    if (text.startsWith("/admin")) {
+      if (!isAdmin) {
+        await telegram("sendMessage", {
+          chat_id: chatId,
+          text: "⛔ Доступ к панели владельца запрещён.",
+        });
+      } else {
+        await sendAdminPanel(chatId);
+      }
+      return res.status(200).send("OK");
+    }
+
     if (isAdmin && text.startsWith("/broadcast")) {
       const content = text.replace(/^\/broadcast(@\w+)?\s*/, "").trim();
 
@@ -102,15 +191,16 @@ export default async function handler(req: any, res: any) {
         await telegram("sendMessage", {
           chat_id: chatId,
           text:
-            "Для рассылки отправьте:\n" +
+            "Для рассылки отправь:\n" +
             "/broadcast Текст сообщения\n\n" +
-            "Для фото добавьте /broadcast в подпись к фотографии.",
+            "Для фото добавь /broadcast в подпись к фотографии.",
         });
         return res.status(200).send("OK");
       }
 
+      // Не используем order=id.asc: столбец id может отсутствовать в таблице.
       const result = await db(
-        "subscribers?is_active=eq.true&select=chat_id&order=id.asc"
+        "subscribers?is_active=eq.true&select=chat_id"
       );
 
       if (!result.ok) {
@@ -121,14 +211,18 @@ export default async function handler(req: any, res: any) {
       let sent = 0;
       let failed = 0;
 
-      // Ограничение одного запуска защищает функцию от тайм-аута.
       for (const user of users.slice(0, 100)) {
         const target = String(user.chat_id);
-        const response = await telegram("copyMessage", {
-          chat_id: target,
-          from_chat_id: chatId,
-          message_id: message.message_id,
-        });
+        const response = message.photo
+          ? await telegram("sendPhoto", {
+              chat_id: target,
+              photo: message.photo[message.photo.length - 1].file_id,
+              caption: content || undefined,
+            })
+          : await telegram("sendMessage", {
+              chat_id: target,
+              text: content,
+            });
 
         if (response.ok) {
           sent++;
@@ -153,10 +247,11 @@ export default async function handler(req: any, res: any) {
         text:
           `TRADE ACADEMY — результат рассылки\n\n` +
           `Отправлено: ${sent}\nОшибок: ${failed}\n` +
-          `Всего подписчиков: ${users.length}\n` +
+          `Всего активных подписчиков: ${users.length}\n` +
           (users.length > 100
-            ? "Внимание: обработаны только первые 100 подписчиков. Остальные требуют следующего запуска."
+            ? "Обработаны только первые 100 подписчиков. Для остальных нужен следующий запуск."
             : ""),
+        reply_markup: adminKeyboard,
       });
 
       return res.status(200).send("OK");
@@ -167,8 +262,10 @@ export default async function handler(req: any, res: any) {
         chat_id: chatId,
         text:
           "Панель TRADE ACADEMY\n\n" +
+          "/admin — открыть панель владельца\n" +
           "/broadcast Текст — отправить рассылку\n" +
           "/stop — отписаться от рассылки",
+        reply_markup: adminKeyboard,
       });
     }
 
